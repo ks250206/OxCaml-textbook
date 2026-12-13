@@ -1,4 +1,6 @@
-let swap #(f, i) = #(i, f)
+let swap (pair : #(float# * int)) : #(int * float#) =
+  let #(f, i) = pair in
+  #(i, f)
 let values () = swap #(#3.5, 42)
 type point = #{ amplitude : float#; sequence : int }
 let make sequence = #{ amplitude = #0.25; sequence }

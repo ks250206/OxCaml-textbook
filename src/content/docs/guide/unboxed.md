@@ -5,7 +5,9 @@ title: 07 · float#と非ボックス化積
 非ボックス化は「個々の値や積を箱へのポインタで受け渡さない」選択です。通常の `float` でもコンパイラが最適化したり、浮動小数点配列で密な表現を使ったりします。まず基準を測りましょう。
 
 ~~~ocaml
-let swap #(f, i) = #(i, f)
+let swap (pair : #(float# * int)) : #(int * float#) =
+  let #(f, i) = pair in
+  #(i, f)
 let values () = swap #(#3.5, 42)
 ~~~
 
