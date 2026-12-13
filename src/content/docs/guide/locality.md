@@ -10,10 +10,13 @@ let norm2 (p @ local) = (p.x * p.x) + (p.y * p.y)
 
 let squared_distance x y =
   let p = stack_ { x; y } in
-  norm2 p
+  let result = norm2 p in
+  result
 
 let () = assert (squared_distance 3 4 = 25)
 ~~~
+
+最後の行を単に `norm2 p` にすると末尾呼び出しになります。末尾呼び出しでは呼び出し元の領域が先に終了するため、その領域にある `p` は渡せません。ここでは呼び出し結果をいったん束縛し、局所レコードではなく計算した整数を返します。
 
 次は意図的な失敗例です。
 

@@ -21,7 +21,12 @@ if [ "${CHECK_OXCAML:-0}" = 1 ]; then
   if "$compiler" -c escape_rejected.ml > rejected.log 2>&1; then
     echo "Expected escape_rejected.ml to fail" >&2; exit 1
   fi
-  if ! grep -Eiq 'escap(e|es|ing)|region|local' rejected.log; then
+  if grep -Fq 'This value escapes its region' rejected.log; then
+    :
+  elif grep -Fq 'because it is "stack_"-allocated' rejected.log &&
+       grep -Fq 'because it is a function return value' rejected.log; then
+    :
+  else
     cat rejected.log >&2; exit 1
   fi
 fi
