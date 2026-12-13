@@ -1,0 +1,15 @@
+:root {
+  --sl-color-accent-low: #203551;
+  --sl-color-accent: #4b93db;
+  --sl-color-accent-high: #c3e2ff;
+  --sl-content-width: 46rem;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbeaff;
+  --sl-color-accent: #245b92;
+  --sl-color-accent-high: #123e69;
+}
+.site-title { letter-spacing: 0.02em; }
+.sl-markdown-content { line-height: 1.85; }
+.sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; }
+.hero h1 { letter-spacing: -0.03em; }

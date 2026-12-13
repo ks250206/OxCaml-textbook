@@ -1,0 +1,6 @@
+{
+  "name": "oxcaml-textbook", "private": true, "type": "module",
+  "scripts": {"dev":"astro dev","build":"astro build","preview":"astro preview","test":"node scripts/check-site.mjs"},
+  "engines":{"node":">=22.12.0"},
+  "dependencies":{"astro":"5.18.2","@astrojs/starlight":"0.37.1","sharp":"0.34.5"}
+}

@@ -1,0 +1,34 @@
+---
+title: OxCaml 実践入門
+description: 関数型の書き心地を保ちつつ、メモリ表現と並列性を型で設計する。
+template: splash
+hero:
+  tagline: OCamlから一歩進めて、割り当て・データ表現・並列処理を自分で選ぶ。日本語のコード付き参考書。
+  actions:
+    - text: 第1章から読む
+      link: /OxCaml-textbook/guide/why/
+      icon: right-arrow
+      variant: primary
+    - text: 実践例を見る
+      link: /OxCaml-textbook/guide/project/
+      icon: external
+      variant: secondary
+---
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="I. まずOCamlとして書く" icon="open-book">
+    opamとDune、代数的データ型、パターンマッチ。移行前に必要なOCamlの読み方から。
+  </Card>
+  <Card title="II. 何がどこに置かれるか" icon="setting">
+    `local`、`stack_`、kindとlayout、`float#` を別々の道具として使い分ける。
+  </Card>
+  <Card title="III. 誰が値に触れるか" icon="puzzle">
+    `portable` と contention、データの分割、Capsule。並列化の前に共有を設計する。
+  </Card>
+  <Card title="IV. 実測前の数値コード" icon="rocket">
+    符号付き複素インピーダンスを使い、モデル、入力検証、回帰テストを一つにする。
+  </Card>
+</CardGrid>
+
+RustやOCamlを少し知っている人なら、第1章から第4章へ進んで構いません。最初に動かしたい人は[環境構築](/OxCaml-textbook/guide/setup/)、練習したい人は[解答付き演習](/OxCaml-textbook/guide/exercises/)へ。

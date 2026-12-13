@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+_build/
+_opam/
+*.cmi
+*.cmo
+*.cmx
+*.o
+*.exe
+a.out
